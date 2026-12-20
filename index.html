@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Italiano Cafe | المنيو</title>
+<meta name="description" content="منيو كافيه Italiano: مشروبات ساخنة وباردة، اسبرسو، عصائر فريش، سموزي وميلك شيك.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6ecd0; --paper:#fbf4de; --ink:#33200f; --muted:#7a6347; --kraft:#b38a5c; --kraft-ink:#2a1809;
+  --espresso:#2b1a0e; --line:#d9c59a; --chip:#ecdcb2; --on-dark:#f6ecd0;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#1d130b; --paper:#27190e; --ink:#f1e4c3; --muted:#b9a27c; --kraft:#b38a5c; --kraft-ink:#20130a;
+    --espresso:#120b06; --line:#4a361f; --chip:#33220f; --on-dark:#f1e4c3; color-scheme:dark;
+  }
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,sans-serif;font-size:17px;line-height:1.5;
+  padding-bottom:env(safe-area-inset-bottom,0px)}
+header{background:var(--espresso);color:var(--on-dark);text-align:center;padding:calc(28px + env(safe-area-inset-top,0px)) 16px 26px}
+.badge{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:132px;height:132px;border-radius:50%;
+  background:var(--kraft);color:var(--kraft-ink);border:3px solid var(--on-dark);outline:2px solid var(--kraft);outline-offset:3px;
+  font-family:"Reem Kufi",sans-serif;font-weight:700;line-height:1;letter-spacing:.02em;direction:ltr}
+.badge b{font-size:27px}.badge span{font-size:27px}
+header p{margin-top:16px;color:var(--kraft);font-size:15px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);
+  padding-top:env(safe-area-inset-top,0px)}
+nav ul{list-style:none;display:flex;gap:8px;overflow-x:auto;padding:10px 14px;scrollbar-width:none}
+nav ul::-webkit-scrollbar{display:none}
+nav a{display:block;white-space:nowrap;padding:6px 14px;border-radius:999px;background:var(--chip);color:var(--ink);
+  text-decoration:none;font-weight:500;font-size:15px}
+nav a.on{background:var(--espresso);color:var(--on-dark)}
+nav a:focus-visible{outline:2px solid var(--kraft);outline-offset:2px}
+main{max-width:640px;margin:0 auto;padding:8px 14px 40px}
+section{margin-top:26px}
+h2{font-family:"Reem Kufi",sans-serif;font-weight:600;font-size:22px;background:var(--kraft);color:var(--kraft-ink);
+  display:inline-block;padding:4px 26px 4px 30px;border-radius:4px;margin-bottom:6px}
+.cols,li{display:grid;align-items:baseline;column-gap:6px}
+.two .cols,.two li{grid-template-columns:1fr 3.4rem 3.4rem}
+.one .cols,.one li{grid-template-columns:1fr 3.4rem}
+.cols{color:var(--muted);font-size:14px;text-align:center;padding:2px 0}
+ul.items{list-style:none}
+li{padding:9px 0;border-bottom:1px dotted var(--line)}
+li small{display:block;color:var(--muted);font-size:14px}
+.p{text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.p.x{color:var(--muted);font-weight:400}
+.note{margin-top:8px;color:var(--muted);font-size:15px}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 16px 32px}
+</style>
+</head>
+<body>
+<header>
+  <div class="badge" aria-label="Italiano Cafe"><b>ITALIANO</b><span>CAFE</span></div>
+  <p>الأسعار بالجنيه المصري &nbsp;•&nbsp; S سنجل &nbsp;•&nbsp; D دبل</p>
+</header>
+<nav aria-label="أقسام المنيو"><ul id="nav"></ul></nav>
+<main id="menu"></main>
+<footer>الأسعار قابلة للتغيير</footer>
+
+<script>
+/* ===== بيانات المنيو: عدّل الأسعار والأصناف هنا فقط =====
+   قسم بعمودين: ["الاسم", سعر_سنجل, سعر_دبل]  (null = غير متاح)
+   قسم بسعر واحد: ["الاسم", السعر, "وصف اختياري"]                */
+const MENU = [
+ {id:"hot", title:"مشروبات ساخنة", cols:["S","D"], items:[
+  ["شاي",20,null],["شاي حليب",30,45],["شاي نكهات",25,40],["قهوة تركي",30,45],["قهوة تركي حليب",35,50],
+  ["قهوة بندق",45,60],["قهوة نوتيلا",50,65],["أمريكان كوفي",35,50],["نسكافيه",40,55],["هامرهيد",40,55],
+  ["هوت شوكلت",40,55],["هوت شوكلت نوتيلا",60,75],["كوفي ميكس",40,55],["ماتشا",50,55]]},
+ {id:"espresso", title:"اسبرسو", cols:["S","D"], note:"إضافة فليفر: +٥ جنيه", items:[
+  ["اسبرسو",35,45],["ماكياتو",40,55],["فلات وايت",65,null],["كابتشينو",50,65],["لاتيه",50,65],
+  ["سبانيش لاتيه",65,null],["موكا",55,70]]},
+ {id:"herbs", title:"أعشاب", cols:["S","D"], items:[
+  ["أعشاب",20,25],["كوكتيل أعشاب",30,null],["فيتامين سي",55,null],["هوت سيدار",35,null],["سحلب",45,null],["سحلب نوتيلا",60,null]]},
+ {id:"cold", title:"مشروبات باردة", cols:["S","D"], items:[
+  ["آيس كوفي",50,65],["آيس كابتشينو",50,65],["آيس لاتيه",50,65],["آيس سبانيش لاتيه",65,null],["آيس موكا",60,75],
+  ["آيس شوكليت",50,65],["آيس شوكليت أوريو",60,75],["آيس شوكليت نوتيلا",60,75],["آيس شوكليت هوهوز",60,75],
+  ["آيس نسكافيه",55,70],["شاي آيس",50,65],["فرابتشينو",50,65]]},
+ {id:"fresh", title:"عصائر فريش", items:[
+  ["مانجو",50],["جوافة",50],["فراولة",50],["موز",50],["كيوي",50],["برتقال",40],["بلح",50],["ليمون",35],
+  ["ليمون نعناع",45],["كريمي ليمون",45],["زبادي",40],["زبادي فواكه",60],["ماتشا",50]]},
+ {id:"cocktail", title:"كوكتيل", items:[
+  ["جوافة نعناع",50],["مانجو فانيليا",65],["تروبيكانا",65,"مانجو - فراولة"],["فلوريدا",65,"مانجو - فراولة - جوافة"],
+  ["بينا كولادا",65,"أناناس - جوز هند"],["اليكس الاسكا",60,"كيوي - أناناس"]]},
+ {id:"smoothie", title:"سموزي", items:[
+  ["مانجو",50],["بلوبيري",50],["راسبيري",50],["Passion fruit",50],["بطيخ",50],["كيوي",50],["فراولة",50]]},
+ {id:"shake", title:"ميلك شيك", items:[
+  ["فانيليا",55],["فراولة",55],["مانجو",55],["شيكولاتة",55],["بلوبيري",70],["توينكيز",70],["نوتيلا",70],["كيوي",null],["آيس كريم",60]]},
+ {id:"soft", title:"سوفت درينك", items:[
+  ["مياه صغيرة",12],["كانز",35],["ريد بل",75],["صن شاين",55],["فيري كولا",55],["جرين أيلاند",55],["إلكتريك بلو",55],["موهيتو",60]]}
+];
+
+const num = n => n == null ? "—" : n.toLocaleString("ar-EG");
+const cell = n => `<span class="p${n == null ? " x" : ""}">${num(n)}</span>`;
+const esc = s => s.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+
+document.getElementById("nav").innerHTML = MENU.map(s => `<li><a href="#${s.id}">${s.title}</a></li>`).join("");
+
+document.getElementById("menu").innerHTML = MENU.map(s => {
+  const two = !!s.cols;
+  const head = two ? `<div class="cols" aria-hidden="true"><span></span><span>${s.cols[0]}</span><span>${s.cols[1]}</span></div>` : "";
+  const rows = s.items.map(it => {
+    const sub = !two && it[2] ? `<small>${esc(it[2])}</small>` : "";
+    return `<li><span>${esc(it[0])}${sub}</span>${cell(it[1])}${two ? cell(it[2]) : ""}</li>`;
+  }).join("");
+  return `<section id="${s.id}" class="${two ? "two" : "one"}"><h2>${s.title}</h2>${head}<ul class="items">${rows}</ul>${s.note ? `<p class="note">${s.note}</p>` : ""}</section>`;
+}).join("");
+
+const links = [...document.querySelectorAll("#nav a")];
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) {
+    links.forEach(a => a.classList.toggle("on", a.hash === "#" + e.target.id));
+    const on = document.querySelector("#nav a.on");
+    if (on) on.scrollIntoView({inline: "center", block: "nearest"});
+  }
+}), {rootMargin: "-30% 0px -65% 0px"});
+document.querySelectorAll("main section").forEach(s => io.observe(s));
+</script>
+</body>
+</html>
